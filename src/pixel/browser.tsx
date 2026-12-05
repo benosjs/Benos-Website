@@ -4,9 +4,6 @@ import { Link } from '@benosjs/router'
 import { ENTRIES, GROUPS, groupTitle, matches } from './data'
 import { Code, Preview } from './parts'
 import { pixelGeneratorRoute, pixelItemRoute, pixelLibraryRoute } from './routes'
-import { PixelButton } from './vendor/components/pixel-button'
-import { PixelInput } from './vendor/components/pixel-input'
-import { PixelWall } from './vendor/components/pixel-wall'
 import { SPRITES } from './vendor/sprites/index'
 
 /** The pixel set's front page: every component shown live, with a search box and group filter. */
@@ -21,26 +18,33 @@ export default function PixelBrowser(): JSX.Element {
 
   return (
     <main>
-      <PixelWall dark reaction="both" cellSize={28} class="px-hero">
-        <h1 data-route-focus tabIndex={-1}>
-          Benos, in pixels.
-        </h1>
-        <p>
-          {ENTRIES.length} pixel-styled components with hard borders and offset shadows. Add the ones you want; they are
-          copied into your app as code you own.
-        </p>
-        <Code text="npx benos add pixel-button pixel-card" label="Install command" />
-        <p class="px-hero-links">
-          <Link to={pixelLibraryRoute}>Browse {SPRITES.length} free sprites</Link>
-          <Link to={pixelGeneratorRoute} search={{ sprite: null }}>
-            Open the generator
-          </Link>
-        </p>
-      </PixelWall>
+      <header class="px-hero">
+        <div class="px-hero-inner">
+          <p class="eyebrow">
+            <span class="status-dot" aria-hidden="true" /> Benos UI · Pixel set
+          </p>
+          <h1 data-route-focus tabIndex={-1}>
+            Benos, <span>in pixels.</span>
+          </h1>
+          <p class="px-hero-lead">
+            {ENTRIES.length} pixel-styled components with hard borders and offset shadows. Add the ones you want; they
+            are copied into your app as code you own.
+          </p>
+          <Code text="npx benos add pixel-button pixel-card" label="Install command" />
+          <p class="px-hero-links">
+            <Link to={pixelLibraryRoute} class="text-link text-link-hero">
+              Browse {SPRITES.length} free sprites <span aria-hidden="true">→</span>
+            </Link>
+            <Link to={pixelGeneratorRoute} search={{ sprite: null }} class="text-link text-link-hero">
+              Open the generator <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </div>
+      </header>
 
       <section class="px-page" aria-label="Components">
         <div class="px-filters">
-          <PixelInput
+          <input
             type="search"
             class="px-search"
             placeholder="Search components"
@@ -48,23 +52,23 @@ export default function PixelBrowser(): JSX.Element {
             onInput={(event) => query.set(event.currentTarget.value)}
           />
           <div class="px-groups" role="group" aria-label="Filter by group">
-            <PixelButton
-              size="small"
-              variant={group() === null ? 'primary' : 'default'}
+            <button
+              type="button"
+              class="px-chip"
               aria-pressed={group() === null ? 'true' : 'false'}
               onClick={() => group.set(null)}
             >
               All
-            </PixelButton>
+            </button>
             {GROUPS.map((entry) => (
-              <PixelButton
-                size="small"
-                variant={group() === entry.id ? 'primary' : 'default'}
+              <button
+                type="button"
+                class="px-chip"
                 aria-pressed={group() === entry.id ? 'true' : 'false'}
                 onClick={() => group.set(group() === entry.id ? null : entry.id)}
               >
                 {entry.title}
-              </PixelButton>
+              </button>
             ))}
           </div>
         </div>

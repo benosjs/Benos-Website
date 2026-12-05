@@ -2,8 +2,6 @@ import { effect, signal } from '@benosjs/core'
 import type { JSX } from '@benosjs/dom'
 import { Link } from '@benosjs/router'
 import { pixelSpriteRoute } from '../routes'
-import { PixelButton } from '../vendor/components/pixel-button'
-import { PixelInput } from '../vendor/components/pixel-input'
 import { SPRITES, packSheet, spriteHeight, spriteWidth, type Sprite } from '../vendor/sprites/index'
 import { SpriteCanvas, downloadPng, downloadText } from './canvas'
 
@@ -77,14 +75,16 @@ export default function PixelLibrary(): JSX.Element {
         Download any of them as PNG, or take the whole set as one sheet.
       </p>
       <p class="px-actions">
-        <PixelButton variant="primary" onClick={() => downloadSheet('png')}>
+        <button type="button" class="px-button" onClick={() => downloadSheet('png')}>
           Download sprite sheet
-        </PixelButton>
-        <PixelButton onClick={() => downloadSheet('json')}>Sheet positions (JSON)</PixelButton>
+        </button>
+        <button type="button" class="px-button px-button--quiet" onClick={() => downloadSheet('json')}>
+          Sheet positions (JSON)
+        </button>
       </p>
 
       <div class="px-filters">
-        <PixelInput
+        <input
           type="search"
           class="px-search"
           placeholder="Search sprites"
@@ -92,23 +92,23 @@ export default function PixelLibrary(): JSX.Element {
           onInput={(event) => query.set(event.currentTarget.value)}
         />
         <div class="px-groups" role="group" aria-label="Filter by tag">
-          <PixelButton
-            size="small"
-            variant={tag() === null ? 'primary' : 'default'}
+          <button
+            type="button"
+            class="px-chip"
             aria-pressed={tag() === null ? 'true' : 'false'}
             onClick={() => tag.set(null)}
           >
             All
-          </PixelButton>
+          </button>
           {TAGS.map((name) => (
-            <PixelButton
-              size="small"
-              variant={tag() === name ? 'primary' : 'default'}
+            <button
+              type="button"
+              class="px-chip"
               aria-pressed={tag() === name ? 'true' : 'false'}
               onClick={() => tag.set(tag() === name ? null : name)}
             >
               {name}
-            </PixelButton>
+            </button>
           ))}
         </div>
       </div>

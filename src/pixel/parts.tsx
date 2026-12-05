@@ -1,6 +1,5 @@
 import { signal } from '@benosjs/core'
 import type { JSX } from '@benosjs/dom'
-import { PixelButton } from './vendor/components/pixel-button'
 import type { Entry } from './data'
 
 /** Shows a component working: the Benos component itself, or the example markup for a stylesheet-only one. */
@@ -40,9 +39,9 @@ export function Code(props: { text: string; label?: string }): JSX.Element {
       <pre tabIndex={0} aria-label={props.label ?? 'Code'}>
         <code>{props.text}</code>
       </pre>
-      <PixelButton size="small" onClick={copy}>
+      <button type="button" class="px-copy" onClick={copy}>
         {copied() ? 'Copied' : 'Copy'}
-      </PixelButton>
+      </button>
     </div>
   )
 }

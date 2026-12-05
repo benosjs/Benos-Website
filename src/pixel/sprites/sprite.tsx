@@ -4,8 +4,6 @@ import type { JSX } from '@benosjs/dom'
 import { Link } from '@benosjs/router'
 import { Code } from '../parts'
 import { pixelGeneratorRoute, pixelLibraryRoute, pixelSpriteRoute } from '../routes'
-import { PixelBadge } from '../vendor/components/pixel-badge'
-import { PixelButton } from '../vendor/components/pixel-button'
 import {
   SPRITE_ANIMATIONS,
   animationFrame,
@@ -45,19 +43,20 @@ function Details(props: { sprite: Sprite }): JSX.Element {
           </p>
           <p class="px-tags">
             {sprite.tags.map((tag) => (
-              <PixelBadge>{tag}</PixelBadge>
+              <span class="px-tag">{tag}</span>
             ))}
           </p>
 
           <h2>Download PNG</h2>
           <p class="px-actions">
             {SCALES.map((scale) => (
-              <PixelButton
-                variant={scale === 4 ? 'primary' : 'default'}
+              <button
+                type="button"
+                class={scale === 4 ? 'px-button' : 'px-button px-button--quiet'}
                 onClick={() => void downloadPng(sprite, scale, `${sprite.id}-${scale}x.png`)}
               >
                 {scale}x ({width * scale} × {height * scale})
-              </PixelButton>
+              </button>
             ))}
           </p>
           <p class="px-note">
@@ -99,12 +98,13 @@ function Details(props: { sprite: Sprite }): JSX.Element {
                   </p>
                   <p class="px-actions">
                     {SCALES.map((scale) => (
-                      <PixelButton
-                        size="small"
+                      <button
+                        type="button"
+                        class="px-button px-button--quiet px-button--small"
                         onClick={() => void downloadPng(animationStrip(animation), scale, `${animation.id}-${scale}x.png`)}
                       >
                         Strip {scale}x
-                      </PixelButton>
+                      </button>
                     ))}
                   </p>
                 </div>

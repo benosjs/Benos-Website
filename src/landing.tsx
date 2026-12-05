@@ -1,11 +1,9 @@
-import { signal } from '@benosjs/core'
-import { For, Show } from '@benosjs/dom'
-import { Link } from '@benosjs/router'
-import { pixelRoute } from './pixel/routes'
+import { onMount, signal } from '@benosjs/core'
+import { For } from '@benosjs/dom'
+import { SiteFooter, SiteHeader } from './site'
 import './style.css'
 
 const copied = signal(false)
-const menuOpen = signal(false)
 const heroClicks = signal(0)
 const installCommand = 'npm create benos@latest my-app'
 
@@ -112,61 +110,17 @@ async function copyInstallCommand() {
   }
 }
 
-function closeMenu() {
-  menuOpen.set(false)
-}
-
 /** The Benos landing page. */
 export function Landing() {
+  // Arriving from another page with a section in the address ("/#why") scrolls to it once the page exists.
+  onMount(() => {
+    const id = window.location.hash.slice(1)
+    if (id) document.getElementById(id)?.scrollIntoView()
+  })
+
   return (
     <>
-      <header class="site-header">
-        <a class="brand" href="#top" aria-label="Benos home" onClick={closeMenu}>
-          <img class="brand-mark" src="/benos-mark-light.png" alt="" width="32" height="32" />
-          <span>benos<span class="brand-period">.</span></span>
-        </a>
-
-        <nav class="desktop-nav" aria-label="Main navigation">
-          <a href="#components">Components</a>
-          <Link to={pixelRoute}>Pixel set</Link>
-          <a href="#why">Why Benos</a>
-          <a href="#how">How it works</a>
-          <a href="#start">Get started</a>
-        </nav>
-
-        <div class="header-actions">
-          <a
-            class="github-link"
-            href="https://github.com/benosjs/benos"
-            target="_blank"
-            rel="noreferrer"
-          >
-            GitHub <span aria-hidden="true">↗</span>
-          </a>
-          <a class="header-cta" href="#start">Start building <span aria-hidden="true">→</span></a>
-          <button
-            class="menu-toggle"
-            type="button"
-            aria-label="Toggle navigation"
-            aria-expanded={menuOpen()}
-            onClick={() => menuOpen.update((open) => !open)}
-          >
-            <span></span><span></span>
-          </button>
-        </div>
-
-        <Show when={menuOpen()}>
-          <nav class="mobile-nav" aria-label="Mobile navigation">
-            <a href="#components" onClick={closeMenu}>Components</a>
-            <a href="#why" onClick={closeMenu}>Why Benos</a>
-            <a href="#how" onClick={closeMenu}>How it works</a>
-            <a href="#start" onClick={closeMenu}>Get started</a>
-            <a href="https://github.com/benosjs/benos" target="_blank" rel="noreferrer">
-              GitHub ↗
-            </a>
-          </nav>
-        </Show>
-      </header>
+      <SiteHeader home />
 
       <main id="top">
         <section class="hero section-wrap">
@@ -399,17 +353,7 @@ export function Landing() {
         </section>
       </main>
 
-      <footer class="site-footer">
-        <a class="brand footer-brand" href="#top">
-          <img class="brand-mark" src="/benos-mark-navy.png" alt="" width="28" height="28" /><span>benos<span class="brand-period">.</span></span>
-        </a>
-        <p>Fine-grained UI, with room to think.</p>
-        <div class="footer-links">
-          <a href="https://github.com/benosjs/benos" target="_blank" rel="noreferrer">GitHub ↗</a>
-          <a href="https://www.npmjs.com/package/@benosjs/dom" target="_blank" rel="noreferrer">npm ↗</a>
-          <span>MIT License</span>
-        </div>
-      </footer>
+      <SiteFooter home />
     </>
   )
 }
