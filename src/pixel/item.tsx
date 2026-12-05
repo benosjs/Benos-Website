@@ -93,7 +93,7 @@ export default function PixelItem(): JSX.Element {
 
   effect(() => {
     const item = found()
-    document.title = item ? `Pixel ${item.entry.title.toLowerCase()} — Benos UI` : 'Not found — Benos UI'
+    document.title = item ? `Pixel ${item.entry.title.toLowerCase()} | Benos UI` : 'Not found | Benos UI'
   })
 
   return (

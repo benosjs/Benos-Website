@@ -13,7 +13,7 @@ export default function PixelBrowser(): JSX.Element {
   const shown = () => ENTRIES.filter((item) => matches(item, query(), group())).length
 
   effect(() => {
-    document.title = 'Pixel set — Benos UI'
+    document.title = 'Pixel set | Benos UI'
   })
 
   return (

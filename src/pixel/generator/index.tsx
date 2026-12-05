@@ -16,7 +16,7 @@ export default function PixelGenerator(): JSX.Element {
   const custom = signal<Sprite | null>(null)
 
   effect(() => {
-    document.title = 'Pixel art generator — Benos'
+    document.title = 'Pixel art generator | Benos'
   })
 
   /** Opens a sprite made in another tool in the recolour tool. */

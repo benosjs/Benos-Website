@@ -56,7 +56,7 @@ export default function PixelLibrary(): JSX.Element {
   const shown = () => SPRITES.filter((sprite) => matches(sprite, query(), tag())).length
 
   effect(() => {
-    document.title = 'Pixel sprite library — Benos'
+    document.title = 'Pixel sprite library | Benos'
   })
 
   function downloadSheet(kind: 'png' | 'json') {

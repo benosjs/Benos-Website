@@ -133,7 +133,7 @@ export default function PixelSprite(): JSX.Element {
 
   effect(() => {
     const sprite = found()
-    document.title = sprite ? `${sprite.name} pixel art sprite — Benos` : 'Not found — Benos'
+    document.title = sprite ? `${sprite.name} pixel art sprite | Benos` : 'Not found | Benos'
   })
 
   return (
