@@ -3,10 +3,11 @@ import type { JSX } from '@benosjs/dom'
 import { Link } from '@benosjs/router'
 import { ENTRIES, GROUPS, groupTitle, matches } from './data'
 import { Code, Preview } from './parts'
-import { pixelItemRoute } from './routes'
+import { pixelGeneratorRoute, pixelItemRoute, pixelLibraryRoute } from './routes'
 import { PixelButton } from './vendor/components/pixel-button'
 import { PixelInput } from './vendor/components/pixel-input'
 import { PixelWall } from './vendor/components/pixel-wall'
+import { SPRITES } from './vendor/sprites/index'
 
 /** The pixel set's front page: every component shown live, with a search box and group filter. */
 export default function PixelBrowser(): JSX.Element {
@@ -29,6 +30,12 @@ export default function PixelBrowser(): JSX.Element {
           copied into your app as code you own.
         </p>
         <Code text="npx benos add pixel-button pixel-card" label="Install command" />
+        <p class="px-hero-links">
+          <Link to={pixelLibraryRoute}>Browse {SPRITES.length} free sprites</Link>
+          <Link to={pixelGeneratorRoute} search={{ sprite: null }}>
+            Open the generator
+          </Link>
+        </p>
       </PixelWall>
 
       <section class="px-page" aria-label="Components">

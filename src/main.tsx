@@ -1,11 +1,18 @@
 import { render } from '@benosjs/dom'
 import { Link, Outlet, RouterOutlet, browserHistory, createRouter, mountRoute } from '@benosjs/router'
 import { Landing } from './landing'
-import PixelBrowser from './pixel/browser'
-import PixelItem from './pixel/item'
-import { PixelLayout } from './pixel/layout'
-import { homeRoute, pixelIndexRoute, pixelItemRoute, pixelRoute, rootRoute } from './pixel/routes'
+import {
+  homeRoute,
+  pixelGeneratorRoute,
+  pixelIndexRoute,
+  pixelItemRoute,
+  pixelLibraryRoute,
+  pixelRoute,
+  pixelSpriteRoute,
+  rootRoute,
+} from './pixel/routes'
 
+// The pixel pages are loaded only when visited, so the landing page stays small.
 const router = createRouter({
   history: browserHistory(),
   routes: [
@@ -14,10 +21,14 @@ const router = createRouter({
       children: [
         mountRoute(homeRoute, { index: true, component: Landing }),
         mountRoute(pixelRoute, {
-          component: PixelLayout,
+          lazy: () => import('./pixel/layout'),
+          pending: () => <p role="status">Loading…</p>,
           children: [
-            mountRoute(pixelIndexRoute, { index: true, component: PixelBrowser }),
-            mountRoute(pixelItemRoute, { component: PixelItem }),
+            mountRoute(pixelIndexRoute, { index: true, lazy: () => import('./pixel/browser') }),
+            mountRoute(pixelLibraryRoute, { lazy: () => import('./pixel/sprites/library') }),
+            mountRoute(pixelSpriteRoute, { lazy: () => import('./pixel/sprites/sprite') }),
+            mountRoute(pixelGeneratorRoute, { lazy: () => import('./pixel/generator/index') }),
+            mountRoute(pixelItemRoute, { lazy: () => import('./pixel/item') }),
           ],
         }),
       ],

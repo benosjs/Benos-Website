@@ -1,11 +1,11 @@
 import type { JSX } from '@benosjs/dom'
 import { Link, Outlet } from '@benosjs/router'
-import { homeRoute, pixelIndexRoute } from './routes'
+import { homeRoute, pixelGeneratorRoute, pixelIndexRoute, pixelLibraryRoute } from './routes'
 import './vendor/styles/index.css'
 import './pixel.css'
 
 /** The frame around every pixel page: a header back to Benos, the page, and a footer. */
-export function PixelLayout(): JSX.Element {
+export default function PixelLayout(): JSX.Element {
   return (
     <div class="px-root">
       <header class="px-header">
@@ -15,7 +15,11 @@ export function PixelLayout(): JSX.Element {
         </Link>
         <nav class="px-nav" aria-label="Pixel set">
           <Link to={pixelIndexRoute} active="exact">
-            Pixel set
+            Components
+          </Link>
+          <Link to={pixelLibraryRoute}>Sprites</Link>
+          <Link to={pixelGeneratorRoute} search={{ sprite: null }}>
+            Generator
           </Link>
           <a href="https://github.com/benosjs/benos/blob/main/docs/ui/pixel.md">Guide</a>
           <a href="https://github.com/benosjs/benos">GitHub</a>
