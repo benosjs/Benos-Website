@@ -84,14 +84,4 @@ export {
   type ItemKind,
   type TileStyle,
 } from './procedural.js'
-export {
-  AI_MAX_COLOURS,
-  AI_PROMPT_MAX_LENGTH,
-  AI_SIZES,
-  cleanPrompt,
-  spriteFromReply,
-  type AiSize,
-  type AiSpriteReply,
-  type AiSpriteResult,
-} from './ai.js'
 export { FONT_HEIGHT, textSprite } from './font.js'
