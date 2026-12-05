@@ -1,0 +1,327 @@
+/* Layout for the pixel pages. The components' own styles come from src/pixel/vendor. */
+
+.px-root {
+  min-height: 100vh;
+  background: var(--benos-pixel-paper);
+  color: var(--benos-pixel-ink);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.px-root h1,
+.px-root h2 {
+  font-family: var(--benos-pixel-font-display);
+  line-height: 1.2;
+}
+
+/* The landing page's stylesheet removes link colour and underlines everywhere. These
+   bring them back for text links on the pixel pages and inside the previews, at a low
+   enough weight that a component's own link styles still win. */
+:where(.px-back, .px-note, .px-item > p, .px-stage) a {
+  color: var(--benos-pixel-accent);
+  text-decoration: underline;
+}
+
+:where(.px-nav, .px-footer, .px-card) a {
+  color: var(--benos-pixel-ink);
+  text-decoration: underline;
+}
+
+.px-header,
+.px-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 14px 24px;
+  background: var(--benos-pixel-surface);
+  font-family: var(--benos-pixel-font);
+  font-size: 14px;
+}
+
+.px-header {
+  border-bottom: 2px solid var(--benos-pixel-ink);
+}
+
+.px-footer {
+  border-top: 2px solid var(--benos-pixel-ink);
+}
+
+.px-root .px-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--benos-pixel-ink);
+  font-family: var(--benos-pixel-font-display);
+  font-size: 18px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.px-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+/* --- Hero ---------------------------------------------------------------------- */
+
+.px-hero .benos-pixel-wall__content {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 72px 24px 64px;
+}
+
+.px-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(34px, 6vw, 56px);
+}
+
+.px-hero h1:focus {
+  outline: none;
+}
+
+.px-hero p {
+  max-width: 54ch;
+  margin: 0 0 24px;
+  font-size: 18px;
+  opacity: 0.85;
+}
+
+.px-hero .px-code {
+  max-width: 460px;
+  border: 2px solid var(--benos-pixel-paper);
+}
+
+/* --- Browser ------------------------------------------------------------------- */
+
+.px-page {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 40px 24px 88px;
+}
+
+.px-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.px-search {
+  width: 240px;
+  max-width: 100%;
+}
+
+.px-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.px-count,
+.px-card-meta {
+  color: var(--benos-pixel-muted);
+  font-family: var(--benos-pixel-font);
+  font-size: 13px;
+}
+
+.px-count {
+  margin: 20px 0 12px;
+}
+
+.px-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.px-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding-bottom: 14px;
+  border: 2px solid var(--benos-pixel-ink);
+  background: var(--benos-pixel-surface);
+  box-shadow: 4px 4px 0 var(--benos-pixel-ink);
+}
+
+.px-card[hidden],
+.px-empty[hidden] {
+  display: none;
+}
+
+.px-card:hover,
+.px-card:focus-within {
+  border-color: var(--benos-pixel-accent);
+  box-shadow: 4px 4px 0 var(--benos-pixel-accent);
+}
+
+.px-root .px-card-name {
+  color: var(--benos-pixel-ink);
+  font-family: var(--benos-pixel-font-display);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Where a component is shown working. */
+.px-stage {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  align-content: center;
+  justify-content: center;
+  gap: 12px;
+  box-sizing: border-box;
+  width: 100%;
+  height: 216px;
+  margin-bottom: 10px;
+  padding: 16px;
+  overflow: hidden;
+  border-bottom: 2px solid var(--benos-pixel-ink);
+  background: var(--benos-pixel-paper);
+  color: var(--benos-pixel-ink);
+  font-size: 14px;
+}
+
+.px-stage > .benos-pixel-card,
+.px-stage > .benos-pixel-field,
+.px-stage > .benos-pixel-tabs,
+.px-stage > .benos-pixel-progress {
+  width: 100%;
+  max-width: 240px;
+}
+
+.px-stage > section,
+.px-stage > footer,
+.px-stage > nav,
+.px-stage > table,
+.px-stage > hr,
+.px-stage > .benos-pixel-wall,
+.px-stage > .benos-pixel-grid,
+.px-stage > .benos-pixel-skeleton,
+.px-stage > .benos-pixel-stepper,
+.px-stage > .benos-pixel-divider,
+.px-stage > .benos-pixel-loading-bar,
+.px-stage > .benos-pixel-marquee,
+.px-stage > .benos-pixel-stepped-divider,
+.px-stage > [class*='-band'],
+.px-stage > [class^='benos-pixel-hero'] {
+  width: 100%;
+}
+
+/* Components that open a panel downwards sit at the top of the stage, so the panel has room. */
+.px-stage:has(> .benos-pixel-dropdown, > .benos-pixel-popover, > .benos-pixel-split-button, > .benos-pixel-tooltip) {
+  align-content: flex-start;
+  align-items: flex-start;
+  padding-top: 24px;
+}
+
+.px-wall-demo .benos-pixel-wall__content {
+  display: grid;
+  min-height: 150px;
+  place-items: center;
+  font-family: var(--benos-pixel-font-display);
+  font-weight: 700;
+}
+
+.px-wall-demo p {
+  margin: 0;
+}
+
+/* --- One component's page ------------------------------------------------------ */
+
+.px-item h1 {
+  margin: 8px 0;
+  font-size: 36px;
+}
+
+.px-item h1:focus {
+  outline: none;
+}
+
+.px-item h2 {
+  margin: 36px 0 8px;
+  font-size: 20px;
+}
+
+.px-lead {
+  max-width: 62ch;
+  margin: 0;
+  color: var(--benos-pixel-muted);
+  font-size: 18px;
+}
+
+.px-back {
+  margin: 0;
+  font-family: var(--benos-pixel-font-display);
+  font-size: 14px;
+}
+
+.px-note {
+  max-width: 62ch;
+  margin: 8px 0 12px;
+}
+
+/* On a component's own page the stage grows with its content instead of clipping it. */
+.px-stage--page {
+  height: auto;
+  min-height: 160px;
+  margin-bottom: 0;
+  padding: 28px 24px;
+  overflow: visible;
+  border: 2px dashed var(--benos-pixel-disabled);
+}
+
+.px-code {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: var(--benos-pixel-ink);
+  color: var(--benos-pixel-paper);
+}
+
+.px-code pre {
+  margin: 0;
+  overflow-x: auto;
+  font-family: var(--benos-pixel-font);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.px-code .benos-pixel-button {
+  flex-shrink: 0;
+  box-shadow: none;
+}
+
+.px-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.px-table th,
+.px-table td {
+  padding: 8px 12px 8px 0;
+  border-bottom: 1px solid var(--benos-pixel-disabled);
+  text-align: left;
+  vertical-align: top;
+}
+
+.px-table th {
+  font-family: var(--benos-pixel-font-display);
+}
+
+.px-table code {
+  font-family: var(--benos-pixel-font);
+  font-size: 13px;
+}
